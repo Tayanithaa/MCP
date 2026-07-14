@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Defense Orchestrator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <h1>Cyber Defense Orchestrator</h1>
+            </div>
+            <p>Automated Threat Intelligence & Log Analysis</p>
+        </header>
+
+        <main>
+            <div class="panel input-panel">
+                <h2>New Investigation</h2>
+                <form id="investigate-form">
+                    <div class="form-group">
+                        <label for="ip-input">Target IP Address</label>
+                        <input type="text" id="ip-input" placeholder="e.g. 45.33.32.156" autocomplete="off">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="log-input">Server Log Content</label>
+                        <textarea id="log-input" placeholder="Paste suspicious server logs here..." rows="6"></textarea>
+                    </div>
+
+                    <button type="submit" id="submit-btn">
+                        <span class="btn-text">Run Investigation</span>
+                        <div class="spinner" id="loading-spinner"></div>
+                    </button>
+                </form>
+            </div>
+
+            <div class="panel results-panel" id="results-panel">
+                <div class="placeholder-state" id="placeholder-state">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    <p>Enter an IP or log content to begin the investigation.</p>
+                </div>
+
+                <div class="report-content" id="report-content" style="display: none;">
+                    <div class="severity-badge" id="severity-badge">SEVERITY: UNKNOWN</div>
+                    <h2>Final Incident Report</h2>
+                    <div class="report-text" id="report-text"></div>
+                    
+                    <div class="findings-section" id="findings-section">
+                        <h3>Raw Findings</h3>
+                        <pre><code id="raw-findings"></code></pre>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

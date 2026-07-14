@@ -1,16 +1,3 @@
-"""
-Orchestrator
---------------------------------
-The MCP *client*. Connects to the three agent servers (Threat Intel,
-Log Analysis, Report Generation), decides which agent(s) a request
-needs, calls them, and chains the Report agent over the combined result.
-
-Usage:
-    python orchestrator.py --ip 45.33.32.156 --log ../sample_data/sample.log
-    python orchestrator.py --ip 8.8.8.8
-    python orchestrator.py --log ../sample_data/sample.log
-"""
-
 import argparse
 import asyncio
 import json
